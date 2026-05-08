@@ -48,7 +48,12 @@ class CompanyController extends Controller
             'is_active' => ['nullable', 'boolean'],
         ]);
 
-        $data['is_active'] = $request->boolean('is_active');
+        if ($request->user()->hasRole('super_admin')) {
+            $data['is_active'] = $request->boolean('is_active');
+        } else {
+            unset($data['is_active']);
+        }
+
         $company->update($data);
 
         return back()->with('success', 'Company updated');

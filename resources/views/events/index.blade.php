@@ -1,15 +1,17 @@
 
 @extends('layouts.app')
+@section('title', 'Facility Listings - Facility Booking')
+@section('page_title', 'Facility Listings')
 @section('content')
 <div class="row">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header"><h3 class="card-title">Create Event</h3></div>
+            <div class="card-header"><h3 class="card-title">Create Facility Listing</h3></div>
             <form method="POST" action="/events">
                 @csrf
                 <div class="card-body">
                     <div class="form-group">
-                        <label>Company</label>
+                        <label>Facility Company</label>
                         <select name="company_id" class="form-control" required>
                             <option value="">Select company</option>
                             @foreach($companies as $company)
@@ -18,23 +20,23 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Event Name</label>
+                        <label>Facility / Hall Name</label>
                         <input name="name" value="{{ old('name') }}" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Description</label>
+                        <label>Facility Description</label>
                         <textarea name="description" class="form-control">{{ old('description') }}</textarea>
                     </div>
                     <div class="form-group">
-                        <label>Venue</label>
+                        <label>Location / Venue</label>
                         <input name="venue" value="{{ old('venue') }}" class="form-control">
                     </div>
                     <div class="form-group">
-                        <label>Starts At</label>
+                        <label>Available From</label>
                         <input type="datetime-local" name="starts_at" value="{{ old('starts_at') }}" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Ends At</label>
+                        <label>Available Until</label>
                         <input type="datetime-local" name="ends_at" value="{{ old('ends_at') }}" class="form-control">
                     </div>
                     <div class="form-row">
@@ -49,25 +51,25 @@
                     </div>
                     <div class="form-check">
                         <input type="checkbox" name="is_public" value="1" class="form-check-input" id="is_public" checked>
-                        <label class="form-check-label" for="is_public">Public event</label>
+                        <label class="form-check-label" for="is_public">Public facility listing</label>
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button class="btn btn-primary">Submit for Approval</button>
+                    <button class="btn btn-primary">Submit Facility Listing</button>
                 </div>
             </form>
         </div>
     </div>
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header"><h3 class="card-title">Events</h3></div>
+            <div class="card-header"><h3 class="card-title">Facility Listings</h3></div>
             <div class="card-body table-responsive p-0">
                 <table class="table table-striped mb-0">
                     <thead>
                         <tr>
-                            <th>Name</th>
+                            <th>Facility</th>
                             <th>Company</th>
-                            <th>Schedule</th>
+                            <th>Availability</th>
                             <th>Status</th>
                             <th>Bookings</th>
                             <th></th>

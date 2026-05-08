@@ -34,7 +34,7 @@ class BookingController extends Controller
         $remaining = $event->remainingCapacity();
 
         if ($remaining !== null && $data['quantity'] > $remaining) {
-            return back()->withErrors(['quantity' => 'Requested seats exceed remaining event capacity.'])->withInput();
+            return back()->withErrors(['quantity' => 'Requested seats exceed remaining facility capacity.'])->withInput();
         }
 
         $booking = Booking::create([
@@ -58,7 +58,7 @@ class BookingController extends Controller
             'current_step' => 1,
         ]);
 
-        return back()->with('success', 'Booking submitted');
+        return back()->with('success', 'Facility booking submitted');
     }
 
     public function approve($id)
@@ -75,13 +75,13 @@ class BookingController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Booking approved');
+        return back()->with('success', 'Facility booking approved');
     }
 
     public function cancel($id)
     {
         Booking::findOrFail($id)->update(['status' => 'cancelled']);
 
-        return back()->with('success', 'Booking cancelled');
+        return back()->with('success', 'Facility booking cancelled');
     }
 }

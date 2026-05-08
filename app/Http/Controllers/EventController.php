@@ -33,7 +33,7 @@ class EventController extends Controller {
         }
 
         if (empty($data['company_id'])) {
-            return back()->withErrors(['company_id' => 'Please select a company for this event.'])->withInput();
+            return back()->withErrors(['company_id' => 'Please select a facility company for this listing.'])->withInput();
         }
 
         $data['created_by'] = Auth::id();
@@ -50,7 +50,7 @@ class EventController extends Controller {
             'current_step' => 1
         ]);
 
-        return back()->with('success','Event submitted for approval');
+        return back()->with('success','Facility listing submitted for approval');
     }
 
     public function approve($id) {
@@ -66,7 +66,7 @@ class EventController extends Controller {
 
         $event->update(['status' => 'approved']);
 
-        return back()->with('success', 'Event approved');
+        return back()->with('success', 'Facility listing approved');
     }
 
     public function reject($id) {
@@ -78,7 +78,7 @@ class EventController extends Controller {
 
         $event->update(['status' => 'rejected']);
 
-        return back()->with('success', 'Event rejected');
+        return back()->with('success', 'Facility listing rejected');
     }
 
     private function availableCompanies()

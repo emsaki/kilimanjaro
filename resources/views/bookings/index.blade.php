@@ -1,37 +1,39 @@
 @extends('layouts.app')
+@section('title', 'Facility Bookings - Facility Booking')
+@section('page_title', 'Facility Bookings')
 @section('content')
 <div class="row">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header"><h3 class="card-title">Book Event</h3></div>
+            <div class="card-header"><h3 class="card-title">Book Conference Facility</h3></div>
             <form method="POST" action="/bookings">
                 @csrf
                 <div class="card-body">
                     <div class="form-group">
-                        <label>Event</label>
+                        <label>Facility / Hall</label>
                         <select name="event_id" class="form-control" required>
-                            <option value="">Select event</option>
+                            <option value="">Select facility</option>
                             @foreach($events as $event)
                                 <option value="{{ $event->id }}">{{ $event->name }} - {{ $event->starts_at->format('Y-m-d H:i') }}</option>
                             @endforeach
                         </select>
                     </div>
-                    <div class="form-group"><label>Name</label><input name="customer_name" class="form-control" required></div>
+                    <div class="form-group"><label>Institution / Customer Name</label><input name="customer_name" class="form-control" required></div>
                     <div class="form-group"><label>Email</label><input type="email" name="customer_email" class="form-control" required></div>
                     <div class="form-group"><label>Phone</label><input name="customer_phone" class="form-control"></div>
                     <div class="form-group"><label>Quantity</label><input type="number" min="1" name="quantity" value="1" class="form-control" required></div>
-                    <div class="form-group"><label>Notes</label><textarea name="notes" class="form-control"></textarea></div>
+                    <div class="form-group"><label>Event Purpose / Notes</label><textarea name="notes" class="form-control" placeholder="Meeting, workshop, wedding, send-off, conference..."></textarea></div>
                 </div>
-                <div class="card-footer"><button class="btn btn-primary">Submit Booking</button></div>
+                <div class="card-footer"><button class="btn btn-primary">Submit Facility Booking</button></div>
             </form>
         </div>
     </div>
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header"><h3 class="card-title">Bookings</h3></div>
+            <div class="card-header"><h3 class="card-title">Facility Bookings</h3></div>
             <div class="card-body table-responsive p-0">
                 <table class="table table-striped mb-0">
-                    <thead><tr><th>Reference</th><th>Customer</th><th>Event</th><th>Qty</th><th>Total</th><th>Status</th><th></th></tr></thead>
+                    <thead><tr><th>Reference</th><th>Institution / Customer</th><th>Facility</th><th>Qty</th><th>Total</th><th>Status</th><th></th></tr></thead>
                     <tbody>
                         @forelse($bookings as $booking)
                             <tr>
